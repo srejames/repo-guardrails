@@ -118,7 +118,7 @@ fix/session-expiration
 docs/git-workflow
 ```
 
-`main`, `codex/*`, and `dependabot/*` are exempt. Names such as `feature/new-ui`, `feat/New_UI`, and `release/1.0.0` are rejected.
+`main` and `dependabot/*` are exempt. Names such as `codex/dashboard-concept-4`, `feature/new-ui`, `feat/New_UI`, and `release/1.0.0` are rejected.
 
 ## How enforcement works
 
@@ -128,7 +128,7 @@ docs/git-workflow
 - `branchlint.yml` checks the branch on every push and pull request.
 - The GitHub ruleset makes the remote checks authoritative for merging.
 
-Each repository must contain workflow YAML because GitHub reads workflows before npm installs dependencies; it cannot discover workflows inside `node_modules`. Small copied workflows are easy to inspect, but template updates must be applied manually.
+Each repository must contain workflow YAML because GitHub reads workflows before npm installs dependencies; it cannot discover workflows inside `node_modules`. Small copied workflows are easy to inspect, but template updates must be applied manually. Contributors changing this project's workflow templates must follow [the workflow conventions](docs/workflow-conventions.md).
 
 ## Update, configure, or remove a Node repository
 
@@ -149,13 +149,21 @@ To remove it, run `npm uninstall repo-guardrails`, delete its three scripts and 
 - **`init` skipped a file:** compare it with the matching packaged template and merge intentionally.
 - **Detached HEAD:** pass the branch explicitly: `repo-guardrails branchlint <name>`.
 
-## Development and publishing
+## Contributing, development, and publishing
+
+Clone this repository and install its locked dependencies:
 
 ```bash
-npm install
+git clone https://github.com/srejames/repo-guardrails.git
+cd repo-guardrails
+npm ci
 npm test
 npm pack --dry-run
 ```
+
+Do not run `npx repo-guardrails init` in this repository. `init` installs Repo Guardrails into a consuming repository; this repository already contains its hooks, workflows, and configuration. Because `init` preserves existing files, it is not an update mechanism for checked-in templates or workflows.
+
+Create a conventionally named branch, use Conventional Commit messages, and run the full test suite before opening a pull request. When changing workflows, follow [the workflow conventions](docs/workflow-conventions.md) and update the Node and shell templates together. This repository uses the Node adapter, so its checked-in `.github/workflows/` files must remain identical to the corresponding `templates/node/workflows/` files.
 
 Before publishing, confirm the package name is available, inspect the exact tarball contents, test installation in a disposable repository, and ensure no secrets or unrelated files are included. Releases follow semantic versioning.
 

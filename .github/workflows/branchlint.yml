@@ -1,6 +1,9 @@
 name: Branch name
 
 on:
+  push:
+    branches:
+      - "**"
   pull_request:
 
 permissions:
@@ -17,7 +20,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Validate pull request branch
+      - name: Validate pushed or pull request branch
         env:
-          BRANCH_NAME: ${{ github.head_ref }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
         run: npx --no -- repo-guardrails branchlint "$BRANCH_NAME"

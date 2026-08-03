@@ -23,6 +23,8 @@ npm install --save-dev repo-guardrails
 npx repo-guardrails init
 ```
 
+The `--save-dev` flag records `repo-guardrails` in the consuming repository's `devDependencies`. npm still creates a local `node_modules/` directory; add `node_modules/` to the consuming repository's `.gitignore` and commit the manifest and lockfile instead.
+
 `init` adds missing `branchlint`, `commitlint`, and `prepare` scripts and creates:
 
 ```text
@@ -34,6 +36,18 @@ commitlint.config.mjs
 ```
 
 Existing files and differing scripts are reported and preserved, never silently replaced. Review all generated changes before committing them.
+
+### Contributor setup after initialization
+
+Only a maintainer needs to install `repo-guardrails`, run `init`, and commit the generated configuration. After those changes are merged, contributors use the normal clone workflow:
+
+```bash
+git clone <repository-url>
+cd <repository-directory>
+npm ci
+```
+
+`npm ci` installs the exact dependencies from the committed `package-lock.json`. It also runs the `prepare` script, which activates the committed Husky hooks for that clone. Contributors do not need to run `npx repo-guardrails init`. If install scripts were disabled with `npm ci --ignore-scripts`, run `npm run prepare` afterward to activate the hooks.
 
 ### 3. Push the workflows and open a pull request
 
@@ -109,9 +123,11 @@ docs/git-workflow
 
 - `.husky/commit-msg` checks each commit locally.
 - `.husky/pre-push` checks every pushed branch.
-- `commitlint.yml` checks pull-request commits and commits pushed to `main`.
-- `branchlint.yml` checks every pull request's source branch.
+- `commitlint.yml` checks pull-request commits and every commit included in each branch push.
+- `branchlint.yml` checks source branch names on every pull request and branch push.
 - The GitHub ruleset makes the remote checks authoritative for merging.
+
+For existing branches, Commitlint validates the commits between GitHub's `before` and `after` push SHAs. For a newly pushed branch, it validates commits added relative to the repository's default branch. Branchlint is limited to branch pushes, so Git tags are not treated as branch names.
 
 Each repository must contain workflow YAML because GitHub reads workflows before npm installs dependencies; it cannot discover workflows inside `node_modules`. Small copied workflows are easy to inspect, but template updates must be applied manually.
 

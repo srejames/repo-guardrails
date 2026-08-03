@@ -117,7 +117,7 @@ fix/session-expiration
 docs/git-workflow
 ```
 
-`main`, `codex/*`, and `dependabot/*` are exempt. Names such as `feature/new-ui`, `feat/New_UI`, and `release/1.0.0` are rejected.
+`main` and `dependabot/*` are exempt. Names such as `codex/dashboard-concept-4`, `feature/new-ui`, `feat/New_UI`, and `release/1.0.0` are rejected.
 
 ## How enforcement works
 

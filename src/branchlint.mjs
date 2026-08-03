@@ -5,7 +5,6 @@ export const BRANCH_NAME_PATTERN =
 
 export const EXEMPT_BRANCH_PATTERNS = [
   /^main$/,
-  /^codex\/.+$/,
   /^dependabot\/.+$/,
 ];
 

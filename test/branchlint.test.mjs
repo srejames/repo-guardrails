@@ -21,13 +21,13 @@ test("accepts conventionally named human branches", () => {
 });
 
 test("accepts permanent and automation-managed exemptions", () => {
-  for (const branchName of ["main", "codex/dashboard-concept-4", "dependabot/npm_and_yarn/vite-7.0.0"]) {
+  for (const branchName of ["main", "dependabot/npm_and_yarn/vite-7.0.0"]) {
     assert.deepEqual(validateBranchName(branchName), { valid: true, exempt: true });
   }
 });
 
 test("rejects branch names outside the convention", () => {
-  for (const branchName of ["", "feature/new-ui", "feat/New_UI", "feat/42", "feat/add search", "person/search-form", "docs//git-workflow", "release/1.0.0"]) {
+  for (const branchName of ["", "feature/new-ui", "feat/New_UI", "feat/42", "feat/add search", "person/search-form", "codex/dashboard-concept-4", "docs//git-workflow", "release/1.0.0"]) {
     assert.equal(validateBranchName(branchName).valid, false, `${branchName} should be invalid`);
   }
 });

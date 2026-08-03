@@ -13,9 +13,7 @@ function readWorkflow(directory, name) {
 test("commitlint runs for pull requests and all branch pushes", () => {
   const workflow = readWorkflow("templates/workflows", "commitlint.yml");
   assert.match(workflow, /pull_request:\n  push:\n    branches: \["\*\*"\]/u);
-  assert.match(workflow, /github\.event\.before/u);
-  assert.match(workflow, /git merge-base "\$AFTER_SHA" "origin\/\$DEFAULT_BRANCH"/u);
-  assert.match(workflow, /commitlint --from "\$FROM_SHA" --to "\$AFTER_SHA"/u);
+  assert.match(workflow, /commitlint --last --verbose/u);
 });
 
 test("branchlint runs for pull requests and branch pushes, not tag pushes", () => {

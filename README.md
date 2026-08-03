@@ -123,11 +123,11 @@ docs/git-workflow
 
 - `.husky/commit-msg` checks each commit locally.
 - `.husky/pre-push` checks every pushed branch.
-- `commitlint.yml` checks pull-request commits and every commit included in each branch push.
+- `commitlint.yml` checks pull-request commits and the latest commit on each branch push.
 - `branchlint.yml` checks source branch names on every pull request and branch push.
 - The GitHub ruleset makes the remote checks authoritative for merging.
 
-For existing branches, Commitlint validates the commits between GitHub's `before` and `after` push SHAs. For a newly pushed branch, it validates commits added relative to the repository's default branch. Branchlint is limited to branch pushes, so Git tags are not treated as branch names.
+Branchlint is limited to branch pushes, so Git tags are not treated as branch names.
 
 Each repository must contain workflow YAML because GitHub reads workflows before npm installs dependencies; it cannot discover workflows inside `node_modules`. Small copied workflows are easy to inspect, but template updates must be applied manually.
 

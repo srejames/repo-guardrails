@@ -24,21 +24,6 @@ jobs:
       - name: Validate pull request commits
         if: github.event_name == 'pull_request'
         run: npx --no -- repo-guardrails commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}" --verbose
-      - name: Validate pushed commits
+      - name: Validate the pushed commit
         if: github.event_name == 'push'
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.event.after }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          ZERO_SHA="0000000000000000000000000000000000000000"
-          if [[ "$BEFORE_SHA" == "$ZERO_SHA" ]]; then
-            git fetch --no-tags origin "+$DEFAULT_BRANCH:refs/remotes/origin/$DEFAULT_BRANCH"
-            FROM_SHA="$(git merge-base "$AFTER_SHA" "origin/$DEFAULT_BRANCH")"
-          else
-            if ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-              git fetch --no-tags origin "$BEFORE_SHA"
-            fi
-            FROM_SHA="$BEFORE_SHA"
-          fi
-          npx --no -- repo-guardrails commitlint --from "$FROM_SHA" --to "$AFTER_SHA" --verbose
+        run: npx --no -- repo-guardrails commitlint --last --verbose

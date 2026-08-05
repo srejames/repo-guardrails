@@ -1,6 +1,6 @@
 {
   "name": "repo-guardrails",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reusable Conventional Commit and branch-name guardrails for Node.js and shell-based repositories.",
   "type": "module",
   "bin": {

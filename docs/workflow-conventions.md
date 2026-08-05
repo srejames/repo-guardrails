@@ -13,6 +13,15 @@ the following conventions.
   `github.ref_name`.
 - Never pass a tag name to Branchlint. Tags use release versioning conventions,
   not the branch-name policy.
+- Skip branch-deletion events. Local hooks identify deletions by an all-zero
+  local object ID and must not invoke Branchlint for them.
+- Local hooks validate only remote refs under `refs/heads/`; all tag and other
+  ref namespaces are ignored.
+- Dependabot branches follow the shared `dependabot/*` exemption and are still
+  covered by pull-request and branch-push checks.
+- Do not lint GitHub-managed merge-queue refs as human branch names. This
+  version validates the pull-request source branch and does not subscribe these
+  workflows to `merge_group`.
 
 ## Stable checks
 

@@ -16,7 +16,7 @@ function run(branchName) {
   });
 }
 
-test("shell: accepts conventionally named branches and exemptions", () => {
+test("shell: accepts Conventional Branch and Repo Guardrails types and exemptions", () => {
   for (const branchName of [...fixtures.valid, ...fixtures.exempt]) {
     assert.equal(run(branchName).status, 0, branchName);
   }

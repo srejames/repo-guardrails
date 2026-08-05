@@ -13,7 +13,7 @@ while IFS="=" read -r key value; do
 done < "$policy_file"
 
 type_pattern="$(IFS='|'; printf '%s' "${types[*]}")"
-pattern="^(${type_pattern})/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$"
+pattern="^(${type_pattern})/[a-z0-9]+(\\.[a-z0-9]+)*(-[a-z0-9]+(\\.[a-z0-9]+)*)*$"
 
 get_current_branch_name() {
   git branch --show-current
@@ -24,6 +24,7 @@ validate_branch_name() {
   BRANCH_NAME_EXEMPT=false
 
   [[ -n "$branch_name" ]] || return 1
+  [[ "$branch_name" != *[[:upper:]]* ]] || return 1
 
   for exact in "${exempt_exact[@]}"; do
     if [[ "$branch_name" == "$exact" ]]; then
@@ -38,8 +39,7 @@ validate_branch_name() {
     fi
   done
 
-  local description="${branch_name#*/}"
-  [[ "$branch_name" =~ $pattern && "$description" =~ [a-z] ]]
+  [[ "$branch_name" =~ $pattern ]]
 }
 
 main() {
@@ -57,7 +57,7 @@ main() {
   fi
 
   printf 'Invalid branch name: "%s"\n' "$branch_name" >&2
-  printf 'Use <type>/[<issue-number>-]<short-description>.\n' >&2
+  printf 'Use <type>/<description> with lowercase letters, numbers, hyphens, and dots.\n' >&2
   exit 1
 }
 

@@ -7,7 +7,7 @@ import { validateBranchName } from "../../src/node/branchlint.mjs";
 const fixtureFile = new URL("../fixtures/branch-names.json", import.meta.url);
 const fixtures = JSON.parse(readFileSync(fixtureFile, "utf8"));
 
-test("node: accepts conventionally named human branches", () => {
+test("node: accepts Conventional Branch and Repo Guardrails types", () => {
   for (const branchName of fixtures.valid) {
     assert.deepEqual(validateBranchName(branchName), { valid: true, exempt: false });
   }

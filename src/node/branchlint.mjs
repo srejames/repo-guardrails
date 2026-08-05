@@ -18,7 +18,7 @@ const exemptExact = policy.exempt_exact.split(" ");
 const exemptPrefixes = policy.exempt_prefixes.split(" ");
 
 export const BRANCH_NAME_PATTERN = new RegExp(
-  `^(${types.join("|")})\\/([0-9]+-)?(?=[a-z0-9-]*[a-z])[a-z0-9]+(-[a-z0-9]+)*$`,
+  `^(${types.join("|")})\\/[a-z0-9]+(?:\\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\\.[a-z0-9]+)*)*$`,
 );
 
 export const EXEMPT_BRANCH_PATTERNS = [
@@ -31,7 +31,10 @@ export function validateBranchName(branchName) {
     return { valid: false, message: "Branch name cannot be empty." };
   }
 
-  if (EXEMPT_BRANCH_PATTERNS.some((pattern) => pattern.test(branchName))) {
+  if (
+    branchName === branchName.toLowerCase() &&
+    EXEMPT_BRANCH_PATTERNS.some((pattern) => pattern.test(branchName))
+  ) {
     return { valid: true, exempt: true };
   }
 
@@ -45,7 +48,7 @@ export function validateBranchName(branchName) {
       `Invalid branch name: "${branchName}"`,
       "",
       "Human-created branches must use:",
-      "  <type>/[<issue-number>-]<short-description>",
+      "  <type>/<description>",
       "",
       "Allowed types:",
       `  ${types.join(", ")}`,
@@ -53,6 +56,8 @@ export function validateBranchName(branchName) {
       "Examples:",
       "  feat/42-add-search",
       "  fix/session-expiration",
+      "  release/v1.2.0",
+      "  codex/optimize-query",
       "  docs/git-workflow",
     ].join("\n"),
   };

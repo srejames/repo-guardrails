@@ -107,26 +107,43 @@ Common types include `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `
 Human-created branches use:
 
 ```text
-<type>/[<issue-number>-]<short-description>
+<type>/<description>
 ```
 
-Allowed types are `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, and `chore`. Use lowercase letters and numbers with hyphens, including an issue number when one exists.
+Branchlint supports the [Conventional Branch 1.1](https://conventionalbranch.org/)
+types `feature`, `feat`, `bugfix`, `fix`, `hotfix`, `release`, `chore`,
+`ai`, `copilot`, `cursor`, `claude`, and `codex`, plus Repo Guardrails'
+`docs`, `test`, `refactor`, `perf`, `build`, and `ci` types. All branch
+names are lowercase. Descriptions use letters and numbers, with single hyphens
+between segments and single dots within segments. Ticket numbers can be
+included when applicable.
 
 ```text
 feat/42-add-search
 fix/session-expiration
+release/v1.2.0
+codex/optimize-query
 docs/git-workflow
 ```
 
-`main` and `dependabot/*` are exempt. Names such as `codex/dashboard-concept-4`, `feature/new-ui`, `feat/New_UI`, and `release/1.0.0` are rejected.
+`main` is the only exempt trunk branch, and `dependabot/*` is exempt for
+automation. Names such as `master`, `develop`, `feat/New_UI`,
+`feature/new--ui`, and `release/v1.2.0.` are rejected.
 
 ## How enforcement works
 
 - Node uses `.husky/commit-msg` and `.husky/pre-push`.
 - Shell uses `.githooks/commit-msg` and `.githooks/pre-push`.
-- `commitlint.yml` checks commits on every push and pull request.
-- `branchlint.yml` checks the branch on every push and pull request.
+- `commitlint.yml` checks commits on every branch push and pull request.
+- `branchlint.yml` checks branch creates, updates, and pull-request source
+  branches. It skips tag pushes and branch deletions.
 - The GitHub ruleset makes the remote checks authoritative for merging.
+
+Local pre-push hooks follow the same ref policy: they validate creates and
+updates under `refs/heads/`, skip deleted branches, and ignore tags. `main` and
+`dependabot/*` remain explicit policy exemptions. GitHub merge-queue refs are
+not linted as human branch names; pull-request checks validate the source branch
+before it enters a queue.
 
 Each repository must contain workflow YAML because GitHub reads workflows before npm installs dependencies; it cannot discover workflows inside `node_modules`. Small copied workflows are easy to inspect, but template updates must be applied manually. Contributors changing this project's workflow templates must follow [the workflow conventions](docs/workflow-conventions.md).
 
